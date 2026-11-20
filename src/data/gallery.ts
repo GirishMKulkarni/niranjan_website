@@ -20,6 +20,18 @@ export const galleryImages: GalleryImage[] = [
     alt: 'Soft skills workshop',
     category: 'training'
   },
+  {
+    id: 'training-3',
+    src: '/images/gallery/training/pps-engineering-training.jpg',
+    alt: 'PPS Engineering Consultants Pvt Ltd: training on Professional Communication, Articulation and Team Building',
+    category: 'training'
+  },
+  {
+    id: 'training-4',
+    src: '/images/gallery/training/sachin-gogave-training.jpg',
+    alt: 'Sachin Gogave & Co LLP, Chartered Accountants: session on Professional Communication, Articulation and Ethical Selling',
+    category: 'training'
+  },
   // Anchoring
   {
     id: 'anchoring-1',

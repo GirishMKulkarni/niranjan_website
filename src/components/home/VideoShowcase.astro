@@ -11,10 +11,20 @@ const t = useTranslations(lang);
 const base = import.meta.env.BASE_URL;
 
 // Get videos with base URL prepended
-const displayVideos = videos.map(video => ({
+const withBase = (path?: string) => path && `${base}${path.replace(/^\//, '')}`;
+const allVideos = videos.map(video => ({
   ...video,
-  src: `${base}${video.src.replace(/^\//, '')}`
+  src: withBase(video.src)!,
+  thumbnail: withBase(video.thumbnail)
 }));
+const displayVideos = allVideos.filter(video => video.category !== 'feedback');
+const feedbackVideos = allVideos.filter(video => video.category === 'feedback');
+
+const feedbackHeading = {
+  en: { subtitle: 'Client Feedback', title: 'What Participants Say' },
+  hi: { subtitle: 'क्लाइंट फीडबैक', title: 'प्रतिभागी क्या कहते हैं' },
+  mr: { subtitle: 'क्लायंट फीडबॅक', title: 'सहभागी काय म्हणतात' }
+}[lang];
 ---
 
 <section class="section-padding bg-white">
@@ -49,5 +59,36 @@ const displayVideos = videos.map(video => ({
         </div>
       ))}
     </div>
+
+    {feedbackVideos.length > 0 && (
+      <>
+        <div class="text-center max-w-2xl mx-auto mt-16 mb-12 animate-on-scroll">
+          <span class="text-gold-500 font-semibold text-sm tracking-wider uppercase mb-2 block">
+            {feedbackHeading.subtitle}
+          </span>
+          <h2 class="text-navy-600 mb-4">{feedbackHeading.title}</h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 max-w-2xl mx-auto stagger-children">
+          {feedbackVideos.map((video) => (
+            <figure class="animate-on-scroll">
+              <div class="rounded-2xl overflow-hidden shadow-lg bg-gray-900">
+                <video
+                  class="w-full aspect-[9/16] object-cover"
+                  controls
+                  preload="none"
+                  playsinline
+                  poster={video.thumbnail}
+                >
+                  <source src={video.src} type="video/mp4" />
+                  Your browser does not support the video tag.
+                </video>
+              </div>
+              <figcaption class="mt-3 text-center text-sm text-gray-600">{video.title}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </>
+    )}
   </div>
 </section>
