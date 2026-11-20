@@ -4,6 +4,8 @@ import HeroSection from '../components/home/HeroSection.astro';
 import AboutPreview from '../components/home/AboutPreview.astro';
 import ServicesPreview from '../components/home/ServicesPreview.astro';
 import VideoShowcase from '../components/home/VideoShowcase.astro';
+import YouTubeBadge from '../components/home/YouTubeBadge.astro';
+import FreeCourseSection from '../components/home/FreeCourseSection.astro';
 import StatsCounter from '../components/home/StatsCounter.astro';
 import TestimonialsTicker from '../components/home/TestimonialsTicker.astro';
 import GalleryPreview from '../components/home/GalleryPreview.astro';
@@ -35,6 +37,12 @@ const t = useTranslations(lang);
 
   <!-- Stats Counter -->
   <StatsCounter lang={lang} />
+
+  <!-- As Seen On YouTube -->
+  <YouTubeBadge lang={lang} />
+
+  <!-- Free Public Speaking Course -->
+  <FreeCourseSection lang={lang} />
 
   <!-- Gallery Preview -->
   <GalleryPreview lang={lang} />

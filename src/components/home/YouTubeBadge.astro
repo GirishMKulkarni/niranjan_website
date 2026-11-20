@@ -1,0 +1,107 @@
+---
+import { useTranslations, type Language } from '../../i18n';
+import { contactInfo } from '../../data/contact';
+
+interface Props {
+  lang: Language;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const youtubeUrl = contactInfo.social.youtube;
+
+const stats = [
+  { value: '12K+', label: t('youtube_badge.subscribers') },
+  { value: '4.6M+', label: t('youtube_badge.views') },
+  { value: '191+', label: t('youtube_badge.videos') }
+];
+---
+
+<section class="py-16 bg-navy-600 relative overflow-hidden" id="youtube-badge">
+  <!-- Decorative -->
+  <div class="absolute top-0 right-0 w-72 h-72 bg-red-600/10 rounded-full blur-3xl"></div>
+  <div class="absolute bottom-0 left-0 w-96 h-96 bg-gold-500/5 rounded-full blur-3xl"></div>
+
+  <div class="container-custom relative z-10">
+    <div class="max-w-4xl mx-auto">
+      <div class="flex flex-col lg:flex-row items-center gap-10 animate-on-scroll">
+        <!-- Left: YouTube branding -->
+        <div class="flex-1 text-center lg:text-left">
+          <!-- Badge -->
+          <div class="inline-flex items-center gap-2 px-4 py-2 bg-red-600/20 rounded-full mb-4">
+            <svg class="w-5 h-5 text-red-500" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+            </svg>
+            <span class="text-red-400 text-sm font-bold uppercase tracking-wide">{t('youtube_badge.title')}</span>
+          </div>
+
+          <p class="text-white/80 text-lg mb-6">
+            {t('youtube_badge.subtitle')}
+          </p>
+
+          <!-- Stats -->
+          <div class="flex justify-center lg:justify-start gap-8 mb-8">
+            {stats.map((stat) => (
+              <div class="text-center">
+                <div class="text-3xl md:text-4xl font-bold text-white">{stat.value}</div>
+                <div class="text-white/60 text-sm mt-1">{stat.label}</div>
+              </div>
+            ))}
+          </div>
+
+          <!-- CTAs -->
+          <div class="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start">
+            <a
+              href={youtubeUrl + '?sub_confirmation=1'}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 px-6 py-3 bg-red-600 hover:bg-red-700 text-white rounded-full font-semibold transition-colors"
+            >
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+              </svg>
+              {t('youtube_badge.subscribe_cta')}
+            </a>
+            <a
+              href={youtubeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 px-6 py-3 border-2 border-white/30 text-white hover:bg-white/10 rounded-full font-semibold transition-colors"
+            >
+              {t('youtube_badge.watch_cta')}
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right: Channel preview card -->
+        <div class="w-full max-w-sm">
+          <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6 border border-white/10">
+            <div class="flex items-center gap-4 mb-4">
+              <div class="w-16 h-16 rounded-full bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center text-white font-bold text-2xl shadow-lg">
+                प
+              </div>
+              <div>
+                <h3 class="text-white font-bold text-lg">Niranjan Kulkarni</h3>
+                <p class="text-white/60 text-sm">@niranjankulkarni3605</p>
+              </div>
+            </div>
+            <p class="text-white/70 text-sm mb-4">
+              Soft Skills Training | Event Anchoring | Business Podcast | Marathi Content
+            </p>
+            <a
+              href={youtubeUrl + '?sub_confirmation=1'}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="block w-full text-center px-4 py-2.5 bg-red-600 hover:bg-red-700 text-white rounded-lg font-medium transition-colors text-sm"
+            >
+              {t('youtube_badge.subscribe_cta')}
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
