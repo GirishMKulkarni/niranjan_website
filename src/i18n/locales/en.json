@@ -328,30 +328,11 @@
     "subscribe": "Subscribe for More"
   },
   "youtube_badge": {
-    "title": "As Seen on YouTube",
-    "subtitle": "Join 12,000+ subscribers learning soft skills in Marathi",
     "subscribers": "Subscribers",
     "views": "Total Views",
     "videos": "Videos",
     "subscribe_cta": "Subscribe Now",
     "watch_cta": "Watch Latest Videos"
-  },
-  "free_course": {
-    "title": "Free Public Speaking Course",
-    "subtitle": "7-Day Challenge",
-    "description": "Become a confident speaker in just 7 days with this free YouTube series. Learn stage presence, voice modulation, storytelling, and more — all in Marathi.",
-    "day1": "How to Beat Stage Fear",
-    "day2": "Voice Modulation Techniques",
-    "day3": "Body Language Mastery",
-    "day4": "Audience Engagement Tricks",
-    "day5": "Storytelling for Impact",
-    "day6": "Handling Mistakes on Stage",
-    "day7": "Your First Speech — Practice Session",
-    "watch_free": "Watch Free on YouTube",
-    "personal_coaching": "Want Personal Coaching?",
-    "coaching_cta": "WhatsApp for 1-on-1 Training",
-    "coming_soon": "Coming Soon",
-    "notify_me": "Get Notified When It Launches"
   },
   "testimonial_cta": {
     "title": "Share Your Experience",
