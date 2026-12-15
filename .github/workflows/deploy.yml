@@ -33,6 +33,19 @@ jobs:
       - name: Build Astro site
         run: npm run build
 
+      # Same build, second domain. GitHub Pages allows one domain per repo,
+      # so parivartancreations.com is served from the gh-pages branch of a 2nd repo.
+      - name: Publish copy for parivartancreations.com
+        uses: peaceiris/actions-gh-pages@v4
+        continue-on-error: true # a bad key must not stop niranjanskulkarni.com updating
+        with:
+          deploy_key: ${{ secrets.PARIVARTAN_DEPLOY_KEY }}
+          external_repository: GirishMKulkarni/parivartancreations
+          publish_branch: gh-pages
+          publish_dir: ./dist
+          cname: parivartancreations.com
+          force_orphan: true
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

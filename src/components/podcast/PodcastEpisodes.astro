@@ -1,0 +1,67 @@
+---
+import type { Language } from '../../i18n';
+import { podcastEpisodes } from '../../data/podcasts';
+import { contactInfo } from '../../data/contact';
+
+interface Props {
+  lang: Language;
+}
+
+const { lang } = Astro.props;
+
+const heading = {
+  en: { subtitle: 'Watch on YouTube', title: 'Popular Episodes', all: 'See all episodes' },
+  hi: { subtitle: 'YouTube पर देखें', title: 'लोकप्रिय एपिसोड', all: 'सभी एपिसोड देखें' },
+  mr: { subtitle: 'YouTube वर पहा', title: 'लोकप्रिय एपिसोड', all: 'सर्व एपिसोड पहा' }
+}[lang];
+---
+
+<section class="section-padding bg-gray-50" id="episodes">
+  <div class="container-custom">
+    <div class="text-center max-w-2xl mx-auto mb-12 animate-on-scroll">
+      <span class="text-gold-500 font-semibold text-sm tracking-wider uppercase mb-2 block">
+        {heading.subtitle}
+      </span>
+      <h2 class="text-navy-600 mb-4">{heading.title}</h2>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8 stagger-children">
+      {podcastEpisodes.map((episode) => (
+        <a
+          href={`https://www.youtube.com/watch?v=${episode.id}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group block bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow animate-on-scroll"
+        >
+          <div class="relative aspect-video bg-navy-100">
+            <img
+              src={`https://i.ytimg.com/vi/${episode.id}/hqdefault.jpg`}
+              alt={episode.title}
+              loading="lazy"
+              class="w-full h-full object-cover"
+            />
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div class="w-14 h-14 rounded-full bg-red-600 flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform">
+                <svg class="w-7 h-7 text-white ml-1" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M8 5v14l11-7z"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <p class="p-4 text-navy-600 font-medium line-clamp-2">{episode.title}</p>
+        </a>
+      ))}
+    </div>
+
+    <div class="text-center mt-10">
+      <a
+        href={contactInfo.social.youtube}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-outline-gold inline-flex items-center gap-2"
+      >
+        {heading.all}
+      </a>
+    </div>
+  </div>
+</section>

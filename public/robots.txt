@@ -1,10 +1,10 @@
-# Robots.txt for niranjanskulkarni.com
+# Robots.txt for parivartancreations.com
 
 User-agent: *
 Allow: /
 
 # Sitemap location
-Sitemap: https://niranjanskulkarni.com/sitemap-index.xml
+Sitemap: https://parivartancreations.com/sitemap-index.xml
 
 # Crawl-delay for respectful crawling
 Crawl-delay: 1

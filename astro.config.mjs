@@ -7,7 +7,8 @@ import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://niranjanskulkarni.com',
+  // Main (canonical) domain. niranjanskulkarni.com serves the same build; see .github/workflows/deploy.yml
+  site: 'https://parivartancreations.com',
   // base: '/niranjan_website/',  // Not needed with custom domain
   vite: {
     plugins: [tailwindcss()]

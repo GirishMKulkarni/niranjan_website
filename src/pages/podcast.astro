@@ -1,4 +1,5 @@
 ---
+import PodcastEpisodes from '../components/podcast/PodcastEpisodes.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getLangFromUrl, useTranslations, getLocalizedPath } from '../i18n';
 import { contactInfo } from '../data/contact';
@@ -75,6 +76,9 @@ const differentiatorKeys = [
       </div>
     </div>
   </section>
+
+  <!-- Popular Episodes (most viewed first) -->
+  <PodcastEpisodes lang={lang} />
 
   <!-- What We Offer -->
   <section class="section-padding bg-white">
