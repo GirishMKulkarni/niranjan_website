@@ -12,7 +12,7 @@ and `GirishMKulkarni/parivartancreations` (gh-pages branch, pushed by deploy.yml
   Data in `src/data/podcasts.ts` (views copied 2026-12-15, used only for order).
 
 ## Open items
-- parivartancreations.com: after push, turn on Pages for the 2nd repo; Girish deletes old parking A record 162.255.119.98 (new records added 2026-12-15).
+- parivartancreations.com: live on http (Pages built, 2026-12-15). Girish deletes old Namecheap parking A record 162.255.119.98; then turn on HTTPS (Enforce HTTPS) for the 2nd repo.
 - Google Search Console: add parivartancreations.com, submit sitemap.
 - Visitor counter API (counterapi.dev) returns 410 Gone. Counter is broken.
 - `src/components/home/ShortsShowcase.astro` is untracked, has placeholder IDs, not used.
