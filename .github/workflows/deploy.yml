@@ -35,6 +35,13 @@ jobs:
 
       # Same build, second domain. GitHub Pages allows one domain per repo,
       # so parivartancreations.com is served from the gh-pages branch of a 2nd repo.
+      # Its copy needs its own CNAME file (dist/CNAME is niranjanskulkarni.com,
+      # and the action's `cname` input does not override a CNAME already in the folder).
+      - name: Prepare copy for parivartancreations.com
+        run: |
+          cp -r dist dist-parivartan
+          echo "parivartancreations.com" > dist-parivartan/CNAME
+
       - name: Publish copy for parivartancreations.com
         uses: peaceiris/actions-gh-pages@v4
         continue-on-error: true # a bad key must not stop niranjanskulkarni.com updating
@@ -42,8 +49,7 @@ jobs:
           deploy_key: ${{ secrets.PARIVARTAN_DEPLOY_KEY }}
           external_repository: GirishMKulkarni/parivartancreations
           publish_branch: gh-pages
-          publish_dir: ./dist
-          cname: parivartancreations.com
+          publish_dir: ./dist-parivartan
           force_orphan: true
 
       - name: Upload artifact
